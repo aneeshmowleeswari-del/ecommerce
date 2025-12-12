@@ -1,0 +1,6 @@
+<h2>Edit Order</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form}}
+    <button type="submit">Update</button>
+</form>

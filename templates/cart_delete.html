@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Cart Item{% endblock %}
+
+{% block content %}
+{% include 'header.html' %}
+
+<h1 style="text-align:center; margin-top:20px;">REMOVE ITEM</h1>
+<br>
+
+<form method="POST" style="text-align:center;">
+    {% csrf_token %}
+    <p>Are you sure you want to remove <b>{{ item.product.name }}</b> from your cart?</p>
+    <button type="submit">Yes, Remove</button>
+    <a href="{% url 'cart_view' %}">Cancel</a>
+</form>
+
+{% include 'footer.html' %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add to Cart{% endblock %}
+
+{% block content %}
+{% include 'header.html' %}
+
+<h1 style="text-align:center; margin-top:20px;">ADD TO CART</h1>
+<br>
+
+<form method="POST" style="text-align:center;">
+    {% csrf_token %}
+
+    <p><b>Product:</b> {{ product.name }}</p>
+    <p><b>Price:</b> ₹ {{ product.price }}</p>
+
+    <p>
+        <label for="quantity">Quantity:</label>
+        <input type="number" name="quantity" value="1" min="1" required>
+    </p>
+
+    <button type="submit">Add to Cart</button>
+    <a href="{% url 'all_products' %}">Cancel</a>
+</form>
+
+{% include 'footer.html' %}
+{% endblock %}

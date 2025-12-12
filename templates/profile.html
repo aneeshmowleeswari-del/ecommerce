@@ -1,0 +1,15 @@
+
+
+
+
+<h1>My Profile</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Save</button>
+</form>
+
+{% for message in messages %}
+<p style="color: green;">{{ message }}</p>
+{% endfor %}
