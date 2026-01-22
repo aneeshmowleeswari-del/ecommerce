@@ -1,15 +1,38 @@
+{% extends 'base.html' %}
 
+{% block content %}
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow-sm p-4">
+        <h1 class="mb-4 text-center">My Profile</h1>
 
+        <form method="POST">
+            {% csrf_token %}
 
+            {% for field in form %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
 
-<h1>My Profile</h1>
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ field.errors|striptags }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form }}
-    <button type="submit">Save</button>
-</form>
+            <button type="submit" class="btn btn-primary w-100">
+                Save
+            </button>
+        </form>
 
-{% for message in messages %}
-<p style="color: green;">{{ message }}</p>
-{% endfor %}
+        {% for message in messages %}
+            <div class="alert alert-success mt-3 text-center">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

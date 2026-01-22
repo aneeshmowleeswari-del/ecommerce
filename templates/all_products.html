@@ -1,103 +1,67 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>All Products</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #fafafa;
-        }
-        h1 {
-            text-align: center;
-            margin-top: 30px;
-        }
-        .btn-add {
-            display: block;
-            width: fit-content;
-            margin: 20px auto;
-            padding: 10px 15px;
-            background-color: #28a745;
-            color: white;
-            border-radius: 5px;
-            text-decoration: none;
-        }
-        table {
-            border-collapse: collapse;
-            width: 90%;
-            margin: 30px auto;
-        }
-        th, td {
-            border: 1px solid #333;
-            padding: 10px;
-            text-align: center;
-            vertical-align: middle;
-        }
-        th {
-            background-color: #f0f0f0;
-        }
-        img {
-            border-radius: 8px;
-            object-fit: cover;
-        }
-        a {
-            text-decoration: none;
-            color: #007bff;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
+{% extends 'base.html' %}
 
-<h1>ALL PRODUCTS</h1>
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">All Products</h1>
 
-<a href="{% url 'addproduct' %}" class="btn-add">+ Add Product</a>
+    <div class="text-center mb-4">
+        <a href="{% url 'addproduct' %}" class="btn btn-success">+ Add Product</a>
+    </div>
 
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Description</th>
-        <th>Image</th>
-        <th>Price</th>
-        <th>Rating</th>
-        <th>Count</th>
-        <th>Add to Cart</th>
-        <th>Edit</th>
-        <th>Delete</th>
-    </tr>
-
-    {% for i in products %}
-    <tr>
-        <td>{{ i.name }}</td>
-        <td>{{ i.description }}</td>
-        <td>
-            {% if i.image %}
-                <img src="{{ i.image.url }}" alt="{{ i.name }}" height="100" width="100">
-            {% else %}
-                No image
-            {% endif %}
-        </td>
-        <td>₹{{ i.price }}</td>
-        <td>{{ i.rate }}</td>
-        <td>{{ i.count }}</td>
-        <td>
-            <form method="POST" action="{% url 'cart_add' i.id %}">
-                {% csrf_token %}
-                <input type="number" name="quantity" value="1" min="1" style="width:60px;">
-                <button type="submit" class="btn btn-sm btn-primary">Add</button>
-            </form>
-        </td>
-        <td><a href="{% url 'product_edit' i.id %}">Edit</a></td>
-        <td><a href="{% url 'product_delete' i.id %}">Delete</a></td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="9">No products found</td></tr>
-    {% endfor %}
-</table>
-
-</body>
-</html>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Image</th>
+                    <th>Price</th>
+                    <th>Rating</th>
+                    <th>Count</th>
+                    <th>Add to Cart</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in products %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.description }}</td>
+                    <td>
+                        {% if i.image %}
+                            <img src="{{ i.image.url }}" alt="{{ i.name }}" height="80" width="80" class="rounded">
+                        {% else %}
+                            No image
+                        {% endif %}
+                    </td>
+                    <td>₹{{ i.price }}</td>
+                    <td>{{ i.rate }}</td>
+                    <td>{{ i.count }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'cart_add' i.id %}" class="d-flex justify-content-center align-items-center gap-2">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="1" min="1" class="form-control form-control-sm" style="width:70px;">
+                            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                        </form>
+                    </td>
+                    <td>
+                        <a href="{% url 'product_edit' i.id %}" class="btn btn-warning btn-sm">Edit</a>
+                    </td>
+                    <td>
+                        <a href="{% url 'product_delete' i.id %}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete {{ i.name }}?');">
+                           Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9">No products found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

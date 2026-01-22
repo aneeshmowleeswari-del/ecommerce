@@ -18,7 +18,7 @@ class Order(models.Model):
     def __str__(self):
         return f"order # {self.id} by{self.user.username}"
         
-class orderitem(models.Model):
+class Orderitem(models.Model):
     order=models.ForeignKey(Order,on_delete=models.CASCADE,related_name='items')
     product=models.ForeignKey(Product,on_delete=models.CASCADE)
     quantity=models.PositiveIntegerField(default=1)

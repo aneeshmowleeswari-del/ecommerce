@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.hashers import make_password
-from .models import Product,order,Profile
+from .models import Product,Order,Profile
 
 
 class UserRegistrationForm(forms.ModelForm):
@@ -31,7 +31,7 @@ class ProductForm(forms.ModelForm):
 
 class OrderForm(forms.ModelForm):
     class Meta:
-        model= order 
+        model= Order 
         fields=['order_date']
 
 

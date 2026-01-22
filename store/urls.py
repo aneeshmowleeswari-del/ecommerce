@@ -5,6 +5,7 @@ urlpatterns = [
 
     #                       HOME 
     path('', views.home, name='home'),
+    path('about',views.about,name='about'),
 
     #              AUTHENTICATION 
     path('register/', views.register_user, name='register'),

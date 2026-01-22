@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="text-center my-5">
+    <h1 class="fw-bold">Welcome to Ecom Store</h1>
+    <p class="text-muted">Quality products. Trusted service.</p>
+
+    {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}" class="btn btn-primary mt-3">
+            Login to Explore Products
+        </a>
+    {% endif %}
+</div>
+
+<!-- Image Banners -->
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <img src="{% static 'img/soap1.jpeg' %}" class="img-fluid rounded shadow">
+    </div>
+    <div class="col-md-4 mb-4">
+        <img src="{% static 'img/soap2.jpeg' %}" class="img-fluid rounded shadow">
+    </div>
+    <div class="col-md-4 mb-4">
+        <img src="{% static 'img/soap3.jpeg' %}" class="img-fluid rounded shadow">
+    </div>
+</div>
+
+<!-- Store Highlights -->
+<div class="row text-center mt-5">
+    <div class="col-md-4">
+        <h5>🚚 Fast Delivery</h5>
+        <p class="text-muted">Across India</p>
+    </div>
+    <div class="col-md-4">
+        <h5>🔒 Secure Shopping</h5>
+        <p class="text-muted">Safe & reliable</p>
+    </div>
+    <div class="col-md-4">
+        <h5>⭐ Trusted Quality</h5>
+        <p class="text-muted">Customer satisfaction</p>
+    </div>
+</div>
+
+{% endblock %}

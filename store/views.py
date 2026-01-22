@@ -17,8 +17,12 @@ from django.contrib.admin.views.decorators import staff_member_required
 
 
 #                                         HOME 
+# def home(request):
+#     return render(request,'base.html')
 def home(request):
-    return render(request,'base.html')
+    return render(request,'home.html')
+def about(request):
+    return render(request,'about.html')
 #                                       AUTHENTICATION
 def register_user(request):
     if request.method == 'POST':
